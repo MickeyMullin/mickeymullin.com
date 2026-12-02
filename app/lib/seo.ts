@@ -1,16 +1,17 @@
 // Head tags for a page in PAGES: title, description, canonical, robots, Open
-// Graph, Twitter card, and JSON-LD. Inner pages also get a BreadcrumbList.
+// Graph, Twitter card, and JSON-LD: a WebPage with dateModified (the page's
+// lastmod), plus a BreadcrumbList on inner pages.
 
 import type { MetaDescriptor } from 'react-router'
 import type { Page } from '../content/pages'
 import { SITE, absoluteUrl } from '../content/site'
-import { breadcrumbJsonLd } from '../content/structured-data'
+import { breadcrumbJsonLd, webPageJsonLd } from '../content/structured-data'
 
 export const DEFAULT_ROBOTS = 'index, follow, max-image-preview:large'
 
 export function pageMeta(page: Page, extra: { jsonLd?: object[] } = {}): MetaDescriptor[] {
   const url = absoluteUrl(page.path)
-  const jsonLd = [...(page.path === '/' ? [] : [breadcrumbJsonLd(page)]), ...(extra.jsonLd ?? [])]
+  const jsonLd = [webPageJsonLd(page), ...(page.path === '/' ? [] : [breadcrumbJsonLd(page)]), ...(extra.jsonLd ?? [])]
   return [
     { title: page.title },
     { name: 'description', content: page.description },

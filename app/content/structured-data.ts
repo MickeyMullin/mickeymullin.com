@@ -142,6 +142,20 @@ export function breadcrumbJsonLd(page: Page) {
   }
 }
 
+// A WebPage for every page, carrying the same date the sitemap lists as lastmod.
+// Service isn't a CreativeWork, so dateModified lives here, not on the Service.
+export function webPageJsonLd(page: Page) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${absoluteUrl(page.path)}#webpage`,
+    url: absoluteUrl(page.path),
+    name: page.title,
+    isPartOf: { '@id': WEBSITE_ID },
+    dateModified: page.lastmod,
+  }
+}
+
 // Service and FAQPage for a service page. The breadcrumb comes from pageMeta.
 export function servicePageJsonLd(content: ServicePageContent) {
   const url = absoluteUrl(content.page.path)

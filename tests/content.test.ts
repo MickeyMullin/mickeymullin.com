@@ -116,6 +116,15 @@ describe('pages and head tags (#684)', () => {
       expect(items.at(-1)).toMatchObject({ position: items.length, name: p.label, item: `https://mickeymullin.com${p.path}` })
     }
   })
+
+  test('every page has exactly one WebPage whose dateModified is its sitemap lastmod', () => {
+    for (const p of PAGES) {
+      const jsonLd = (metaFor(p.path).find((m) => m['script:ld+json'])?.['script:ld+json'] ?? []) as any[]
+      const pages = jsonLd.filter((b) => b['@type'] === 'WebPage')
+      expect(pages).toHaveLength(1)
+      expect(pages[0]).toMatchObject({ url: `https://mickeymullin.com${p.path}`, dateModified: p.lastmod })
+    }
+  })
 })
 
 // Every string in a value, however deeply nested

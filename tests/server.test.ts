@@ -141,7 +141,7 @@ describe('pre-rendered home page', () => {
     const blocks = jsonLdBlocks(html)
     expect(blocks.length).toBeGreaterThan(0)
     const parsed = blocks.flatMap((b) => [JSON.parse(b)].flat())
-    expect(parsed.map((e) => e['@type']).sort()).toEqual(['FAQPage', 'Person', 'ProfessionalService', 'WebSite'])
+    expect(parsed.map((e) => e['@type']).sort()).toEqual(['FAQPage', 'Person', 'ProfessionalService', 'WebPage', 'WebSite'])
     const faq = parsed.find((e) => e['@type'] === 'FAQPage')
     expect(faq.mainEntity.map((q: any) => q.name)).toEqual(FAQ.map((f) => f.question))
   })
@@ -279,13 +279,13 @@ describe('service pages (#706, #705, #724)', () => {
     for (const c of SERVICE_PAGES) served.set(c.page.path, await (await fetch(`${url}${c.page.path}`)).text())
   })
 
-  test('the H1, the meta description, and the Service, FAQPage, and BreadcrumbList JSON-LD', () => {
+  test('the H1, the meta description, and the Service, FAQPage, BreadcrumbList, and WebPage JSON-LD', () => {
     for (const c of SERVICE_PAGES) {
       const html = served.get(c.page.path)!
       expect(html.match(/<h1>[\s\S]*?<\/h1>/g)?.map(visibleText)).toEqual([c.h1])
       expect(html).toContain(`<meta name="description" content="${escape(c.page.description)}"/>`)
       const types = jsonLdBlocks(html).flatMap((b) => [JSON.parse(b)].flat()).map((e) => e['@type'])
-      expect(types.sort()).toEqual(['BreadcrumbList', 'FAQPage', 'Service'])
+      expect(types.sort()).toEqual(['BreadcrumbList', 'FAQPage', 'Service', 'WebPage'])
     }
   })
 
